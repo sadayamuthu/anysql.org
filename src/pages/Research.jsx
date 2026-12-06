@@ -9,13 +9,20 @@ export default function Research() {
       eyebrow="Research"
       title="Research"
       lede="Papers that use anySQL, with the code and data needed to check their results."
-      toc={PAPERS.map((p) => ({ id: p.id, label: p.title.split(':')[0] }))}
+      toc={PAPERS.map((p) => ({ id: p.id, label: p.short }))}
     >
       {PAPERS.map((p) => (
-        <Section key={p.id} id={p.id} title={p.title}>
+        <Section
+          key={p.id}
+          id={p.id}
+          title={p.title.startsWith(p.short) ? p.title : <>{p.title} <span className="text-ink-muted">({p.short})</span></>}
+        >
           <p className="text-ink">{p.authors}</p>
           <p className="text-ink-muted text-sm mt-1">{p.venue}</p>
           <p className="text-ink-muted text-sm">{p.place}</p>
+          <p className="text-ink-muted text-sm font-mono mt-1">
+            <a href={p.program} target="_blank" rel="noreferrer" className="underline hover:text-acc">{p.session}</a> · {p.track}
+          </p>
           <div className="mt-3"><Status status={p.status} /></div>
 
           <p className="text-ink-muted mt-5 leading-relaxed">{p.summary}</p>
@@ -27,18 +34,21 @@ export default function Research() {
 
           <h3 className="font-serif text-xl mt-6 mb-2">Artifacts</h3>
           <p className="text-ink-muted mb-4">
-            Evaluation loader, detection queries, frozen query hashes and raw results, tag{' '}
-            <InlineCode>{p.artifactsTag}</InlineCode>. The provenance change is anySQL{' '}
-            <InlineCode>{p.anysqlVersion}</InlineCode> (commit <InlineCode>{p.anysqlCommit}</InlineCode>).
+            {p.artifactsWhat}, {p.artifactsRefKind} <InlineCode>{p.artifactsRef}</InlineCode>.{' '}
+            {p.anysqlRole} anySQL{' '}
+            <InlineCode>{p.anysqlVersion}</InlineCode>
+            {p.anysqlCommit && <> (commit <InlineCode>{p.anysqlCommit}</InlineCode>)</>}.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button href={p.artifacts} variant="solid">Artifacts on GitHub</Button>
-            <Button href={`${GITHUB}/commit/${p.anysqlCommit}`}>anySQL commit {p.anysqlCommit}</Button>
+            {p.anysqlCommit
+              ? <Button href={`${GITHUB}/commit/${p.anysqlCommit}`}>anySQL commit {p.anysqlCommit}</Button>
+              : <Button href={`${GITHUB}/releases/tag/v${p.anysqlVersion}`}>anySQL v{p.anysqlVersion} release</Button>}
           </div>
 
           <div className="flex items-center justify-between mt-6">
             <h3 className="font-serif text-xl">Cite</h3>
-            <CopyButton text={paperBibtex(p)} label={`Copy BibTeX: ${p.title.split(':')[0]}`} />
+            <CopyButton text={paperBibtex(p)} label={`Copy BibTeX: ${p.short}`} />
           </div>
           <CodeBlock code={paperBibtex(p)} />
         </Section>
