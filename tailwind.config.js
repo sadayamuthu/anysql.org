@@ -9,7 +9,7 @@ export default {
         ink: '#1B1B1B',
         'ink-muted': '#5E5B55',
         rule: '#D9D4C8',
-        acc: '#2F6B4F',
+        acc: '#B4441F',
       },
       fontFamily: {
         serif: ['Newsreader', 'Georgia', 'serif'],

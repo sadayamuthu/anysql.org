@@ -58,6 +58,14 @@ describe('docs pages', () => {
     })
   })
 
+  it('Schema agent.tool_calls matches the SDK schema, including human_override', () => {
+    r(Schema)
+    const section = document.getElementById('agent-tool-calls')
+    ;['error_message', 'human_override'].forEach((col) => {
+      expect(within(section).getByText(col)).toBeInTheDocument()
+    })
+  })
+
   it('Schema anchors replace every dot and underscore', () => {
     r(Schema)
     expect(document.getElementById('agent-tool-calls')).not.toBeNull()

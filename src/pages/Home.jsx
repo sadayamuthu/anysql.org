@@ -147,6 +147,17 @@ export default function Home() {
         <Link to="/queries" className="inline-block mt-4 text-sm hover:text-acc">The full query library →</Link>
       </Section>
 
+      <Section id="openastra" label="Part of OpenAstra" title="anySQL is part of the OpenAstra open-source initiative.">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-end">
+          <p className="text-ink-muted leading-relaxed max-w-2xl">
+            OpenAstra is a family of open-source frameworks for building and running AI systems safely:
+            agentic tooling, security controls and catalogs, identity, governance, threat modeling,
+            runtime security, and observability. anySQL is the observability framework (IV) in that family.
+          </p>
+          <Button href="https://openastra.org" variant="outline">Explore OpenAstra</Button>
+        </div>
+      </Section>
+
       <Section id="cite" label="Cite anySQL">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-card border border-rule rounded-sm p-5"><Citation /></div>
